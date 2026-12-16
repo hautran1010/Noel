@@ -97,7 +97,7 @@
 
     const els = wishes.map((w, idx) => {
       const b = document.createElement('button');
-      b.className = 'orn' + (opened.has(keyOf(w, idx)) ? '' : ' unopened');
+      b.className = 'orn' + (opened.has(keyOf(w, idx)) ? ' opened' : ' unopened');
       b.title = w.title || '';
       b.append(makeIcon(w));
       if (w.label) {
@@ -114,6 +114,7 @@
         opened.add(keyOf(w, idx));
         saveOpened();
         b.classList.remove('unopened');
+        b.classList.add('opened');
         updateProgress();
         if (!wasAll && allOpened()) setTimeout(() => { toast('Em mở hết quà rồi! Có một lá thư đang chờ 💌'); fx.fireworks(3); }, 600);
       };
@@ -195,6 +196,7 @@
     fx.fireworks(8);
     audio.play('open');
     toast('Ôm thật chặt nè 🤗💖');
+    setTimeout(() => { closeModals(); Noel.cats?.show(); }, 1600);   // thiệp mèo
   }
 
   /* ---------- Gắn sự kiện ---------- */

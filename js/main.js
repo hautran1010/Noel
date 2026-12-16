@@ -98,9 +98,19 @@
   let unlocked = false;
   try { unlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) {}
 
-  if (unlocked) {                          // đã mở trong phiên này → vào thẳng
+  // Trình duyệt chặn tự phát nhạc → bật nhạc ở lần chạm đầu tiên
+  const musicOnFirstTap = () => document.addEventListener('pointerdown', e => {
+    if (!e.target.closest('#musicBtn')) audio.toggleMusic(true);
+  }, { once: true });
+
+  if (location.hash.includes('cats')) {    // xem thử thiệp mèo
+    intro.remove();
+    musicOnFirstTap();
+    setTimeout(() => Noel.cats.show(), 300);
+  } else if (unlocked) {                   // đã mở trong phiên này → vào thẳng
     intro.remove();
     ui.animateDays();
+    musicOnFirstTap();
   } else {
     const at = LOVE.unlockAt ? new Date(LOVE.unlockAt).getTime() : NaN;
     if (!preview && at > Date.now()) startCountdown(at);

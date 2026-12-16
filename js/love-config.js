@@ -118,4 +118,10 @@ Mong là mùa Giáng sinh nào anh cũng được ngồi cạnh em, nắm tay em
 
 Anh thương em nhiều lắm. 💖`,
   hugButton: "Ôm anh một cái 🤗",
+
+  /* Thiệp mèo động — hiện sau khi bấm nút ôm (thêm #cats vào link để xem thử) */
+  catCard: {
+    top: "you're my present",
+    bottom: "And my future",
+  },
 };
