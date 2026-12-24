@@ -1,7 +1,8 @@
 /* =====================================================================
    main.js — Khởi động + màn khoá (đếm ngược → mật khẩu → mở quà).
    Nạp CUỐI CÙNG.
-   Thêm #preview vào cuối link để bỏ qua đếm ngược khi xem thử.
+   Thêm #preview vào cuối link để bỏ qua đếm ngược khi xem thử,
+   #demnguoc để xem thử hiệu ứng đếm ngược (15 giây).
    ===================================================================== */
 (() => {
   'use strict';
@@ -76,21 +77,39 @@
     $('#introText').textContent = LOVE.countdownText || 'Quà sẽ mở sớm thôi 🎄';
     $('#pwHint').textContent = '';
     const pad = n => String(n).padStart(2, '0');
-    const timer = setInterval(tick, 1000);
+    const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    // Chỉ lật ô có số vừa đổi
+    const set = (id, v) => {
+      const el = $(id);
+      if (el.textContent === String(v)) return;
+      el.textContent = v;
+      replay(el, 'flip');
+    };
+    const big = $('#cdBig');
     tick();
     function tick() {
-      let ms = target - Date.now();
+      const ms = target - Date.now();
       if (ms <= 0) {
-        clearInterval(timer);
+        big.hidden = true;
         $('#introGift').textContent = '🎁';
+        fx.burst(innerWidth / 2, innerHeight / 2, 120, 10);
         fx.fireworks(5);
         return showPassword();
       }
-      const s = Math.floor(ms / 1000);
-      $('#cdD').textContent = Math.floor(s / 86400);
-      $('#cdH').textContent = pad(Math.floor(s / 3600) % 24);
-      $('#cdM').textContent = pad(Math.floor(s / 60) % 60);
-      $('#cdS').textContent = pad(s % 60);
+      const s = Math.ceil(ms / 1000);
+      if (s <= 10) {                       // 10 giây cuối → số lớn giữa màn hình
+        $('#countdown').hidden = true;
+        big.hidden = false;
+        big.textContent = s;
+        big.classList.toggle('last', s <= 3);
+        replay(big, 'pop');
+      } else {
+        set('#cdD', Math.floor(s / 86400));
+        set('#cdH', pad(Math.floor(s / 3600) % 24));
+        set('#cdM', pad(Math.floor(s / 60) % 60));
+        set('#cdS', pad(s % 60));
+      }
+      setTimeout(tick, ms % 1000 || 1000); // canh đúng lúc sang giây mới
     }
   }
 
@@ -107,6 +126,8 @@
     intro.remove();
     musicOnFirstTap();
     setTimeout(() => Noel.cats.show(), 300);
+  } else if (location.hash.includes('demnguoc')) { // xem thử đếm ngược
+    startCountdown(Date.now() + 15000);
   } else if (unlocked) {                   // đã mở trong phiên này → vào thẳng
     intro.remove();
     ui.animateDays();

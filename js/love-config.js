@@ -17,7 +17,7 @@ Noel.LOVE = {
 
   /* 14. Hẹn giờ mở quà. Trước giờ này chỉ hiện đồng hồ đếm ngược.
          Đặt null để mở được ngay. Thêm #preview vào cuối link để bạn xem thử. */
-  unlockAt: "2026-12-24T00:00:00",
+  unlockAt: "2026-12-25T00:00:00",
   // unlockAt: null,
   countdownText: "Quà của em sẽ mở vào đêm Giáng sinh 🎄",
 
@@ -108,7 +108,7 @@ Noel.LOVE = {
   },
 
   /* 8. Lá thư cuối — mở được sau khi đã xem hết các món quà */
-  letter: `Gửi Như Anh dethw của anh,
+  letter: `Gửi Như Anh dethw,
 
 Chúc em có một mùa Giáng sinh an lành, ấm áp và ngập tràn hạnh phúc.
 
