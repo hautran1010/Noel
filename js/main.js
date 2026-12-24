@@ -70,6 +70,42 @@
     ui.toast('Sai rồi nè 🙈 thử lại nha');
   });
 
+  /* ---------- Hết giờ: chớp sáng → hộp quà rơi xuống → lời chúc → mời mở quà ---------- */
+  function timeUp() {
+    $('#countdown').hidden = true;
+    const flash = document.createElement('div');
+    flash.className = 'cd-flash';
+    intro.append(flash);
+    setTimeout(() => flash.remove(), 1200);
+
+    const gift = $('#introGift'), text = $('#introText');
+    gift.textContent = '🎁';
+    gift.classList.add('arrive');
+    // Từng chữ của lời chúc lần lượt nảy ra
+    text.textContent = '';
+    text.classList.add('cheer');
+    (LOVE.timeUpText || 'Giáng sinh vui vẻ! 💖').split(' ').forEach((w, i) => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      s.style.animationDelay = .7 + i * .18 + 's';
+      text.append(s, ' ');
+    });
+
+    // Chưa chạm lần nào thì trình duyệt chặn tiếng → bỏ qua
+    if (navigator.userActivation?.hasBeenActive) audio.play('open');
+    setTimeout(() => {                     // lúc hộp quà chạm đất
+      fx.burstAt(gift, 140, 11);
+      fx.hearts(innerWidth / 2, innerHeight / 2, 24);
+    }, 550);
+    setTimeout(() => fx.fireworks(9), 900);
+    setTimeout(() => {
+      text.classList.remove('cheer');
+      showPassword();
+      text.classList.add('fadein');
+      $('#pwHint').classList.add('fadein');
+    }, 4500);
+  }
+
   /* ---------- Đếm ngược ---------- */
   function startCountdown(target) {
     $('#countdown').hidden = false;
@@ -91,10 +127,7 @@
       const ms = target - Date.now();
       if (ms <= 0) {
         big.hidden = true;
-        $('#introGift').textContent = '🎁';
-        fx.burst(innerWidth / 2, innerHeight / 2, 120, 10);
-        fx.fireworks(5);
-        return showPassword();
+        return timeUp();
       }
       const s = Math.ceil(ms / 1000);
       if (s <= 10) {                       // 10 giây cuối → số lớn giữa màn hình

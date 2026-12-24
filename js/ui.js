@@ -28,12 +28,14 @@
   const openedCount = () => wishes.filter((w, i) => opened.has(keyOf(w, i))).length;
   const allOpened = () => openedCount() >= wishes.length;
 
+  const letterLocked = () => !!LOVE.letterNeedsAllGifts && !allOpened();
+
   function updateProgress() {
     const n = openedCount(), total = wishes.length, left = total - n;
-    const btn = $('#letterBtn');
-    btn.classList.toggle('locked', left > 0);
-    btn.classList.toggle('ready', left === 0);
-    $('#letterLabel').textContent = left > 0 ? `🔒 Lá thư · còn ${left} món quà` : 'Mở lá thư 💌';
+    const btn = $('#letterBtn'), locked = letterLocked();
+    btn.classList.toggle('locked', locked);
+    btn.classList.toggle('ready', !locked);
+    $('#letterLabel').textContent = locked ? `🔒 Lá thư · còn ${left} món quà` : 'Mở lá thư 💌';
     $('#progress').textContent = left > 0
       ? `Đã mở ${n}/${total} món quà · chạm vào từng món trên cây nhé 💕`
       : 'Em đã mở hết quà rồi! Đọc thư của anh nha 💖';
@@ -147,7 +149,7 @@
   function stopTyping() { clearTimeout(typeTimer); typing = false; }
 
   function openLetter() {
-    if (!allOpened()) {
+    if (letterLocked()) {
       const left = wishes.length - openedCount();
       fx.hearts(innerWidth / 2, innerHeight * .8, 6);
       return toast(`Còn ${left} món quà chưa mở đó 😚`);

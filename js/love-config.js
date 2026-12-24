@@ -20,6 +20,7 @@ Noel.LOVE = {
   unlockAt: "2026-12-25T00:00:00",
   // unlockAt: null,
   countdownText: "Quà của em sẽ mở vào đêm Giáng sinh 🎄",
+  timeUpText: "Giáng sinh vui vẻ, Nanhdethw! 💖", // hiện khi đồng hồ về 0 (thử: thêm #demnguoc vào link)
 
   /* 11. Ảnh hiện ngoài cửa sổ (null = cảnh núi tuyết) */
   windowPhoto: "assets/images/window.jpg",
@@ -107,7 +108,9 @@ Noel.LOVE = {
     msg: "Phiếu bé ngoan: đổi được 1 cái ôm thật lâu, voucher đi ăn với anh, dùng bất cứ lúc nào 🤗",
   },
 
-  /* 8. Lá thư cuối — mở được sau khi đã xem hết các món quà */
+  /* 8. Lá thư cuối.
+        letterNeedsAllGifts: false = mở thư lúc nào cũng được · true = phải mở hết quà trước */
+  letterNeedsAllGifts: false,
   letter: `Gửi Như Anh dethw,
 
 Chúc em có một mùa Giáng sinh an lành, ấm áp và ngập tràn hạnh phúc.
