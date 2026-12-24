@@ -8,9 +8,9 @@ Noel.LOVE = {
 
   /* 1. Mật khẩu mở quà — có thể khai báo nhiều cách viết.
         Không phân biệt hoa/thường, dấu, khoảng trắng; "14/02" = "14/2" = "14-2" = "1402". */
-  passwords: ["28/2"],
+  passwords: [], // TẮT mật khẩu (chạm là mở). Bật lại: ["28/2"]
   passwordHint: "Ngày đặc biệt của tụi mình (dd/mm)",
-  introText: "Nanhdethw ơi, nhập ngày đặc biệt của tụi mình nhé 💕",
+  introText: "Nanhdethw ơi, có quà Giáng sinh cho em nè 💕", // khi có mật khẩu: "Nanhdethw ơi, nhập ngày đặc biệt của tụi mình nhé 💕"
 
   /* 7. Ngày bắt đầu yêu (yyyy-mm-dd) → "Đã bên nhau N ngày" */
   startDate: "2025-02-28",
@@ -110,13 +110,13 @@ Noel.LOVE = {
   /* 8. Lá thư cuối — mở được sau khi đã xem hết các món quà */
   letter: `Gửi Như Anh dethw của anh,
 
-Cảm ơn em vì đã đến bên anh, vì những ngày bình thường bỗng trở nên đặc biệt chỉ vì có em.
+Chúc em có một mùa Giáng sinh an lành, ấm áp và ngập tràn hạnh phúc.
 
-Năm nay anh không biết tặng gì cho xứng, nên anh trồng cho em một cái cây — mỗi món quà trên đó là một kỷ niệm của tụi mình.
+Mong rằng em sẽ luôn vui vẻ trong những ngày cuối năm, và đón năm mới thật rực rỡ.
 
-Mong là mùa Giáng sinh nào anh cũng được ngồi cạnh em, nắm tay em, và nói câu này thật nhiều lần:
+Năm nay anh trồng cho em một cái cây nhỏ — mỗi món quà trên đó là một kỷ niệm của tụi mình. Cảm ơn em vì đã làm những ngày bình thường của anh trở nên đặc biệt.
 
-Anh thương em nhiều lắm. 💖`,
+Noel này, mong em được yêu thương theo cách dịu dàng nhất. 💖`,
   hugButton: "Ôm anh một cái 🤗",
 
   /* Thiệp mèo động — hiện sau khi bấm nút ôm (thêm #cats vào link để xem thử) */
